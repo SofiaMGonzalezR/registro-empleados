@@ -1,0 +1,33 @@
+# Despliegue en Render (Blueprint). Crea UN servicio web que sirve la API y las pantallas.
+# La base de datos MySQL va aparte (ver README): acá solo se pide su dirección en DATABASE_URL.
+services:
+  - type: web
+    name: registro-empleados
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ZONA_HORARIA
+        value: America/Argentina/Buenos_Aires
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "false"
+      - key: ADMIN_USUARIO
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NOMBRE
+        value: Administrador
+      - key: SUCURSAL_INICIAL
+        value: Casa central
+      - key: VERIFICAR_EMAIL
+        value: "false"
